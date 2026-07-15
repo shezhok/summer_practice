@@ -1,0 +1,36 @@
+{
+  "name": "Python FastAPI Calendar Bot",
+  
+  // Говорим использовать наш существующий Dockerfile в корне проекта
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+
+  // Автоматически пробрасываем порт 8000 из контейнера на твой компьютер
+  "forwardPorts": [8000],
+
+  // Насильно заставляем VS Code сделать этот порт публичным
+  "portsAttributes": {
+    "8000": {
+      "label": "FastAPI Bot",
+      "onAutoForward": "notify",
+      "elevationRequired": false,
+      "visibility": "public"
+    }
+  },
+
+  // Настройки самого VS Code внутри контейнера
+  "customizations": {
+    "vscode": {
+      // Автоматически устанавливаем полезные расширения для Python внутри контейнера
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  },
+
+  // Указываем, под каким пользователем работать (в slim-образах это root)
+  "remoteUser": "root"
+}
